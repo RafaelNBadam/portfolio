@@ -65,7 +65,7 @@
     .project:nth-child(4) { --glow: #322a43; }
     .project:nth-child(5) { --glow: #493426; }
     .play { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid #ffffff35; border-radius: 50%; background: #0b0b0e55; color: #e2dfe5; }
-    .featured .play { background: #a82431; border-color: #ff6570; color: white; }
+    :is(.featured, [data-video-id="projetor"]) .play { background: #a82431; border-color: #ff6570; color: white; }
     .play svg { width: 20px; height: 20px; margin-left: 3px; }
     .placeholder small { color: #c0bcc7; font-size: 10px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
     .number, .featured-label { position: absolute; z-index: 2; top: 12px; border-radius: 5px; padding: 5px 8px; font-size: 10px; font-weight: 700; letter-spacing: .07em; }
@@ -88,9 +88,9 @@
     @media (max-width: 700px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .wrap { width: calc(100% - 32px); } .nav { min-height: 66px; } .hero { padding-bottom: 36px; } .project-body { padding: 13px 11px; } .project h3 { font-size: 16px; } .section-heading { align-items: flex-start; } .count { padding-top: 5px; } .featured-label { right: 8px; } .number { left: 8px; } }
     @media (max-width: 360px) { .gallery { grid-template-columns: 1fr; } .thumbnail { max-height: none; } .section-heading { flex-wrap: wrap; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .project:hover { transform: none; } }
-    .featured .thumbnail:has(.thumbnail-play) img { filter: blur(1.5px); transform: scale(1.02); }
+    :is(.featured, [data-video-id="projetor"]) .thumbnail:has(.thumbnail-play) img { filter: blur(1.5px); transform: scale(1.02); }
     .thumbnail-play { position: absolute; top: 50%; left: 50%; z-index: 3; transform: translate(-50%, -50%); box-shadow: 0 2px 12px #0009; }
-    .featured .thumbnail-play:hover, .featured .thumbnail-play:focus-visible { background: #c92d3b; }
+    :is(.featured, [data-video-id="projetor"]) .thumbnail-play:hover, :is(.featured, [data-video-id="projetor"]) .thumbnail-play:focus-visible { background: #c92d3b; }
 
     html { scrollbar-gutter: stable; }
     html.player-open { overflow: hidden; }
@@ -176,7 +176,7 @@
         </article>
         <article class="project" data-video-id="projetor">
           <div class="thumbnail">
-            <!-- <img src="" alt="Thumbnail do anúncio de projetor" loading="lazy"> -->
+            <img src="./portfolio-projetor-capa.jpg" alt="Close do projetor mostrado no anúncio" width="360" height="640" loading="lazy">
             <div class="placeholder" aria-hidden="true"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 4.7v14.6L20 12 8 4.7Z"/></svg></span><small>Thumbnail</small></div>
             <span class="number">02</span><span class="format" hidden></span>
           </div>
@@ -237,7 +237,7 @@
       <h2 id="player-title"></h2>
     </div>
   </dialog>
-  <script src="./videos.js?v=2446aca9" defer></script>
+  <script src="./videos.js?v=39ec6fa2" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
 
