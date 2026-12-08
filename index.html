@@ -90,6 +90,13 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .project:hover { transform: none; } }
     :is(.featured, [data-video-id="projetor"], [data-video-id="economia"], [data-video-id="podcast-gamer"], [data-video-id="review"]) .thumbnail:has(.thumbnail-play) img { filter: blur(1.5px); transform: scale(1.02); }
     .thumbnail-play:focus-visible { border-radius: 50%; }
+    :is([data-video-id="economia"], [data-video-id="podcast-gamer"], [data-video-id="review"]) .thumbnail-play {
+      inset: 0; margin: auto; transform: none;
+      box-shadow: 0 0 0 2px rgb(11 11 14 / 65%), 0 3px 14px rgb(0 0 0 / 60%);
+    }
+    :is([data-video-id="economia"], [data-video-id="podcast-gamer"], [data-video-id="review"]) .thumbnail-play svg {
+      margin-left: 0;
+    }
     .thumbnail-play { position: absolute; top: 50%; left: 50%; z-index: 3; transform: translate(-50%, -50%); box-shadow: 0 2px 12px #0009; }
     :is(.featured, [data-video-id="projetor"], [data-video-id="economia"], [data-video-id="podcast-gamer"], [data-video-id="review"]) .thumbnail-play:hover, :is(.featured, [data-video-id="projetor"], [data-video-id="economia"], [data-video-id="podcast-gamer"], [data-video-id="review"]) .thumbnail-play:focus-visible { background: #c92d3b; }
 
